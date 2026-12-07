@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   list_index.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:17:10 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/06 18:38:32 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/07 19:44:59 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int    check_flags(char *argv)
 {
     int i;
 
-    i = 0;
+    i = -1;
     if (ft_comp("--simple", argv))
         i = 1;
     if (ft_comp("--medium", argv))

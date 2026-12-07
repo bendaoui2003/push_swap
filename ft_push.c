@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_push.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 09:10:48 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/02 14:15:59 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:18:17 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_push(t_stack **stack_from, t_stack **stack_to)
 	if (second != NULL)
 		second->prev = NULL;
 	*stack_from = second;
-	// first->prev = NULL;
+	first->prev = NULL;
 	first->next = *stack_to;
 	if (*stack_to != NULL)
 		(*stack_to)->prev = first;

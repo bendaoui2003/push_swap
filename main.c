@@ -6,25 +6,22 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/06 19:54:18 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:24:28 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static  int app_flags(char **argv)
+static  int app_flags(char **argv, int *bench_mode)
 {
-    int i;
     int j;
 
     j = check_flags(argv[1]);
     if (j == 4)
-        i = 3;
+        *bench_mode = 1;
     if (j == 0)
-        i = 1;
-    else
-        i = 2;
-    return (i);
+      return (1);
+    return (2);
 }
 
 static void    ft_list(t_stack **lst, char ***str)
@@ -56,61 +53,47 @@ static void    ft_list(t_stack **lst, char ***str)
     free_all(str, i, 0);
 }
 
-t_stack    *ft_lstnew(int value)
+static  char    ***get_arg(int argc, char **argv, int i)
 {
-    t_stack *node;
-    
-    node = malloc(sizeof(t_stack));
-    if (!node)
-        return (node = NULL);
-    node->prev = NULL;
-    node->next = NULL;
-    node->value = value;
-    return (node);
-}
+    int     j;
+    char    ***str;
 
-void    ft_lstadd_back(t_stack **lst, int value)
-{
-    t_stack *node;
-    t_stack *tmp;
-    
-    node = malloc(sizeof(t_stack));
-    if(!node)
-        return ;
-    tmp = *lst;
-    while (tmp->next)
-        tmp = tmp->next;
-    tmp->next = node;
-    node->prev = tmp;
-    node->next = NULL;
-    node->value = value;
-}
-
-int main(int argc, char **argv)
-{
-    int i;
-    int j;
-    char ***str;
-    t_stack *lst;
-
-    lst = NULL;
-    i = app_flags(argv);
-    j = 0;
-    str = malloc(sizeof(char **) * (argc - i));
-    if (!str)
-        return (1);
+    str = malloc(sizeof (char **) * (argc - i));
+    if (str == NULL)
+        return (NULL);
     while (i < argc)
     {
         str[j] = split(argv[i]);
         if (str[j] == NULL)
-            free_all(str, j, 1);
-        j++;
+            free_all(&str[j], j, 1);
         i++;
+        j++;
     }
+    str[j] = NULL;
+    return (str);
+}
+int main(int argc, char **argv)
+{
+    int i;
+    int bench_mode;
+    char   ***str;
+    t_stack *lst;
+
+    if (argc < 2)
+        return (0);
+    lst = NULL;
+    bench_mode = 0;
+    i = app_flags(argv, &bench_mode);
+    if (i >= argc)
+        return (0);
+    str = get_arg(argc, argv, i);
+    if (str == NULL)
+        return (1);
     ft_list(&lst, str);
-    i = list_index(&lst);
-    if (i)
+    if (list_index(&lst))
         ft_lstclear(&lst, 1);
-    write (1, "true\n", 5);
+    if (bench_mode)
+        print_disorder(bench(lst)); 
+    ft_lstclear(&lst, 0);
     return (0);
 }

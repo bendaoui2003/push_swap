@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 09:56:27 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/08 14:51:41 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:04:51 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,9 @@ void	ft_rotate_a(t_stack **stack_a, t_bench *ben_op)
 	if (stack_a && *stack_a && (*stack_a)->next && ben_op)
 	{
 		ben_op->operations++;
-		write(1, "ra\n", 3);
+		ben_op->ra++;
+		if (!ben_op->bench_mode)
+			write(1, "ra\n", 3);
 	}
 }
 
@@ -48,7 +50,9 @@ void	ft_rotate_b(t_stack **stack_b, t_bench *ben_op)
 	if (stack_b && *stack_b && (*stack_b)->next && ben_op)
 	{
 		ben_op->operations++;
-		write(1, "rb\n", 3);
+		ben_op->rb++;
+		if (!ben_op->bench_mode)
+			write(1, "rb\n", 3);
 	}
 }
 
@@ -60,5 +64,7 @@ void	ft_rotate_ab(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 	ft_rotate(stack_a);
 	ft_rotate(stack_b);
 	ben_op->operations++;
-	write(1, "rr\n", 3);
+	ben_op->rr++;
+	if (!ben_op->bench_mode)
+		write(1, "rr\n", 3);
 }

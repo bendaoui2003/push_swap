@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:17:10 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/07 19:44:59 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:06:27 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ int    list_index(t_stack **lst)
             tmp = tmp->next;
         }
         if (j >= 2)
-            return (1);
+            return (-1);
         head->index = i;
         head = head->next;
     }

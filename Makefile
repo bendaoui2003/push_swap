@@ -1,7 +1,8 @@
 NAME = push_swap
 CC = cc 
-FLAGS = -Wall -Wextra -Werror
-SRC = atoi_split.c ft_push.c ft_reverse_r.c ft_rotate.c ft_swap.c list_index.c ft_putnbr_fd.c ft_lst_size.c ft_lst.c ft_bench.c ft_bench ft_simple.c main.c
+FLAGS = -Wall -Wextra -Werror -d
+SRC = atoi_split.c ft_push.c ft_reverse_r.c ft_rotate.c ft_swap.c list_index.c ft_putnbr_fd.c \
+ft_lst_size.c ft_lst.c ft_bench.c ft_print_bench.c ft_simple.c ft_medium.c ft_complex.c main.c
 OBJ = $(SRC:.c=.o)
 all : $(NAME)
 

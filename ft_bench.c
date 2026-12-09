@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:57:21 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/07 16:50:22 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:32:46 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,6 @@ float	bench(t_stack *a)
 	if (total_pairs == 0)
 		pernctage = 0;
 	else
-		pernctage = ((float)disorder / total_pairs) * 100;
+		pernctage = (disorder / total_pairs) * 100;
 	return (pernctage);
 }

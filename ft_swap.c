@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_swap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:36:19 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/04 14:48:34 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/08 14:43:27 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,24 +32,33 @@ void	ft_swap(t_stack **head)
 	*head = second;
 }
 
-void	ft_swap_a(t_stack **stack_a)
+void	ft_swap_a(t_stack **stack_a, t_bench *ben_op)
 {
 	ft_swap(stack_a);
-	write(1, "sa\n", 3);
+	if (stack_a && *stack_a && (*stack_a)->next && ben_op)
+	{
+		ben_op->operations++;
+		write(1, "sa\n", 3);
+	}
 }
 
-void	ft_swap_b(t_stack **stack_b)
+void	ft_swap_b(t_stack **stack_b, t_bench *ben_op)
 {
 	ft_swap(stack_b);
-	write(1, "sb\n", 3);
+	if (stack_b && *stack_b && (*stack_b)->next && ben_op)
+	{
+		ben_op->operations++;
+		write(1, "sb\n", 3);
+	}
 }
 
-void	ft_swap_ab(t_stack **stack_a, t_stack **stack_b)
+void	ft_swap_ab(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 {
 	if ((!stack_a || !*stack_a || !(*stack_a)->next) || (!stack_b || !*stack_b
-			|| !(*stack_b)->next))
+			|| !(*stack_b)->next) || !ben_op)
 		return ;
 	ft_swap(stack_a);
 	ft_swap(stack_b);
+	ben_op->operations++;
 	write(1, "ss\n", 3);
 }

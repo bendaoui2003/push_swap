@@ -6,19 +6,19 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:30:55 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/09 18:29:54 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:26:33 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_bit_index(t_stack **a)
+int	ft_bit_index(t_stack *stack_a)
 {
 	int	size;
 	int	bits;
 	int	max_index;
 
-	size = ft_lst_size(*a);
+	size = ft_lst_size(stack_a);
 	max_index = size - 1;
 	bits = 0;
 	while (max_index > 0)
@@ -29,29 +29,29 @@ int	ft_bit_index(t_stack **a)
 	return (bits);
 }
 
-void	ft_complex(t_stack **a, t_stack **b, t_bench *ben_op)
+void	ft_complex(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 {
-	int bit;
-	int size;
-	int i;
-	int bits;
+	int	bit;
+	int	size;
+	int	i;
+	int	bits;
 
-	size = ft_lst_size(*a);
-	bits = ft_bit_index(a);
+	size = ft_lst_size(*stack_a);
+	bits = ft_bit_index(*stack_a);
 	bit = 0;
 	while (bit < bits)
 	{
 		i = 0;
 		while (i < size)
 		{
-			if ((((*a)->index >> bit) & 1) == 0)
-				ft_push_b(a, b, ben_op);
+			if ((((*stack_a)->index >> bit) & 1) == 0)
+				ft_push_b(stack_a, stack_b, ben_op);
 			else
-				ft_rotate_a(a, ben_op);
+				ft_rotate_a(stack_a, ben_op);
 			i++;
 		}
-		while (*b)
-			ft_push_a(a, b, ben_op);
+		while (*stack_b)
+			ft_push_a(stack_a, stack_b, ben_op);
 		bit++;
 	}
 }

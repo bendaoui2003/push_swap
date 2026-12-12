@@ -6,22 +6,20 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 06:21:18 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/09 18:29:07 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:00:21 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h>
 # include <stdlib.h>
-# include <unistd.h>
-
+# include <unistd.h>   
+ 
 typedef struct s_stack
 {
 	int				value;
 	int				index;
-	struct s_stack	*prev;
 	struct s_stack	*next;
 }					t_stack;
 typedef struct s_bench
@@ -71,20 +69,19 @@ void				free_all(char ***str, int i, int e);
 void				print_disorder(float disorder);
 void				ft_putnbr_fd(int n, int fd);
 int					ft_lst_size(t_stack *lst);
-float				bench(t_stack *a);
+float			ft_disorder(t_stack *lst);
 t_stack				*ft_lstnew(int value);
 int					ft_lstadd_back(t_stack **lst, int value);
 int					lst_is_sorted(t_stack *lst);
-int					lst_len(t_stack *lst);
 void				node_to_head(t_stack **lst, int pos, int i, int s,
 						t_bench *ben_op);
-void				ft_simple(t_stack **stack_a, t_bench *ben_op);
+void				ft_simple(t_stack **stack_a, t_stack **b, t_bench *ben_op);
 void    ft_print_bench(t_bench *ben_op, int strategy);
 void	ft_print_bench_1(t_bench *ben_op);
 void    ft_print_strategy(int strategy);
-void	ft_complex(t_stack **a, t_stack **b, t_bench *ben_op);
-int	ft_bit_index(t_stack **a);
-void    ft_medium(t_stack **stack_a, t_bench *ben_op);
+void	ft_complex(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op);
+int	ft_bit_index(t_stack *stack_a);
+void    ft_medium(t_stack **stack_a, t_stack **b, t_bench *ben_op);
 
 
 

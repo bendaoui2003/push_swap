@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:57:07 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/09 18:40:41 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:20:13 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 void	ft_print_bench(t_bench *ben_op, int strategy)
 {
-    ft_print_strategy(strategy);
-    write(2, "\n", 1);
+	ft_print_strategy(strategy);
+	write(2, "\n", 1);
 	write(2, "[bench] total_ops: ", 19);
 	ft_putnbr_fd(ben_op->operations, 2);
 	write(2, "\n", 1);
@@ -48,12 +48,12 @@ void	ft_print_bench_1(t_bench *ben_op)
 	write(2, " rrr: ", 6);
 	ft_putnbr_fd(ben_op->rrr, 2);
 }
-void    ft_print_strategy(int strategy)
+void	ft_print_strategy(int strategy)
 {
-    if (strategy == 1)
-    write(2, "[bench] strategy: simple / O(n^2)", 34);
+	if (strategy == 1)
+		write(2, "[bench] strategy: simple / O(n^2)", 33);
 	if (strategy == 2)
-    write(2, "[bench] strategy: medium / O(n√n)", 35);
+		write(2, "[bench] strategy: medium / O(n√n)", 35);
 	if (strategy == 3)
-    write(2, "[bench] strategy: complex / O(n log n)", 40);
+		write(2, "[bench] strategy: complex / O(n log n)", 38);
 }

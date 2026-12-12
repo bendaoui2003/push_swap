@@ -1,53 +1,71 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_bench.c                                         :+:      :+:    :+:   */
+/*   ft_disorder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:57:21 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/08 11:32:46 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:00:35 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	count_disorder(t_stack *a)
+float	ft_disorder(t_stack *lst)
 {
-	int		disorder;
+	float	disorder;
+	float	t_p;
 	t_stack	*current;
 	t_stack	*runner;
 
 	disorder = 0;
-	current = a;
+	t_p = 0;
+	current = lst;
 	while (current != NULL)
 	{
 		runner = current->next;
 		while (runner != NULL)
 		{
+			t_p++;
 			if (current->value > runner->value)
 				disorder++;
 			runner = runner->next;
 		}
 		current = current->next;
 	}
-	return (disorder);
+	if (t_p == 0)
+		return (0);
+	return (disorder / t_p);
 }
 
-float	bench(t_stack *a)
+void	print_disorder(float disorder)
 {
-	int		total_pairs;
-	float	pernctage;
-	int		size;
-	float	disorder;
+	int	integer;
+	int	decimal;
+	int	value;
 
-	disorder = count_disorder(a);
-	pernctage = 0;
-	size = ft_lst_size(a);
-	total_pairs = ((size * (size - 1) / 2));
-	if (total_pairs == 0)
-		pernctage = 0;
-	else
-		pernctage = (disorder / total_pairs) * 100;
-	return (pernctage);
+	value = disorder * 10000;
+	integer = value / 100;
+	decimal = value % 100;
+	write(2, "[bench] disorder: ", 18);
+	ft_putnbr_fd(integer, 2);
+	write(2, ".", 1);
+	if (decimal < 10)
+		write(2, "0", 1);
+	ft_putnbr_fd(decimal, 2);
+	write(2, "%", 1);
+	write(2, "\n", 1);
+}
+
+void	ft_putnbr_fd(int n, int fd)
+{
+	long	nb;
+	char	c;
+
+	nb = n;
+	if (nb >= 10)
+		ft_putnbr_fd(nb / 10, fd);
+	c = nb % 10 + '0';
+	write(fd, &c, 1);
 }

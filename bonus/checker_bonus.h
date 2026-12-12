@@ -1,28 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lst_size.c                                      :+:      :+:    :+:   */
+/*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 13:58:10 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/09 17:21:47 by mbendaou         ###   ########.fr       */
+/*   Created: 2026/12/11 22:18:23 by mbendaou          #+#    #+#             */
+/*   Updated: 2026/12/11 23:57:13 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#ifndef CHECKER_BONUS_H
+# define CHECKER_BONUS_H
 
-int	ft_lst_size(t_stack *lst)
-{
-	t_stack	*help;
-	int		counte;
+# include "get_next_line.h"
+# include "push_swap_bonus.h"
 
-	counte = 0;
-	help = lst;
-	while (help != NULL)
-	{
-		counte++;
-		help = help->next;
-	}
-	return (counte);
-}
+int	ft_check_instruction(char *line, t_stack **a, t_stack **b);
+int	ft_sorted(t_stack *a, t_stack *b);
+
+#endif

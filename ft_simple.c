@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:34:48 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/09 10:00:51 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:32:22 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	lst_is_sorted(t_stack *lst)
 	return (1);
 }
 
-int	lst_len(t_stack *lst)
+int	ft_lst_size(t_stack *lst)
 {
 	int	i;
 
@@ -42,7 +42,7 @@ void	node_to_head(t_stack **lst, int pos, int i, int s, t_bench *ben_op)
 {
 	int	len;
 
-	len = lst_len(*lst);
+	len = ft_lst_size(*lst);
 	if (pos <= len / 2)
 	{
 		while ((*lst)->index != i && (*lst))
@@ -65,16 +65,14 @@ void	node_to_head(t_stack **lst, int pos, int i, int s, t_bench *ben_op)
 	}
 }
 
-void	ft_simple(t_stack **stack_a, t_bench *ben_op)
+void	ft_simple(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 {
-	t_stack *stack_b;
 	t_stack *head;
 	int len;
 	int i;
 	int pos;
 
-	stack_b = NULL;
-	len = lst_len(*stack_a);
+	len = ft_lst_size(*stack_a);
 	i = 0;
 	while (i < len)
 	{
@@ -85,9 +83,9 @@ void	ft_simple(t_stack **stack_a, t_bench *ben_op)
 		node_to_head(stack_a, pos, i, 1, ben_op);
 		if (lst_is_sorted(*stack_a))
 			break ;
-		ft_push_b(stack_a, &stack_b, ben_op);
+		ft_push_b(stack_a, stack_b, ben_op);
 		i++;
 	}
-	while (stack_b)
-		ft_push_a(stack_a, &stack_b, ben_op);
+	while (*stack_b)
+		ft_push_a(stack_a, stack_b, ben_op);
 }

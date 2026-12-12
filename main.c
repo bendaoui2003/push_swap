@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/09 18:29:40 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:31:19 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	app_flags(char **argv, int *bench_mode)
 			return (3);
 		return (2);
 	}
-	if (j >= 0 && j <= 3)
+	else if (j >= 0 && j <= 3)
 		return (2);
 	return (1);
 }
@@ -37,18 +37,19 @@ static int	get_strategy(char **argv)
 	strategy = check_flags(argv[1]);
 	if (strategy == 4)
 		strategy = check_flags(argv[2]);
-	if (strategy < 0 || strategy == 4)
+	if (strategy == 4)
 		return (0);
 	return (strategy);
 }
-static void	choose_algorithme(t_stack **a, t_stack **b, int strategey, t_bench *ben_op)
+static void	choose_algorithme(t_stack **a, t_stack **b, int strategey,
+		t_bench *ben_op)
 {
 	if (strategey == 1)
-		ft_simple(a, ben_op);
-	if (strategey == 2)
-	    ft_medium(a, ben_op);
-	if (strategey == 3)
-	    ft_complex(a, b, ben_op);
+		ft_simple(a, b, ben_op);
+	else if (strategey == 2)
+		ft_medium(a, b, ben_op);
+	else if (strategey == 3)
+		ft_complex(a, b, ben_op);
 	// else
 	//     ft_adaptive(a);
 }
@@ -108,11 +109,11 @@ int	main(int argc, char **argv)
 	t_stack	*lst;
 	t_bench	ben_op;
 	int		strategy;
-	t_stack *b;
+	t_stack	*b;
 
 	ben_op = (t_bench){0};
 	b = NULL;
-	if (argc < 2)
+	if (argc <= 2)
 		return (0);
 	lst = NULL;
 	i = app_flags(argv, &ben_op.bench_mode);
@@ -125,9 +126,9 @@ int	main(int argc, char **argv)
 	if (list_index(&lst))
 		ft_lstclear(&lst, 1);
 	if (ben_op.bench_mode)
-		print_disorder(bench(lst));
+		print_disorder(ft_disorder(lst));
 	strategy = get_strategy(argv);
-	choose_algorithme(&lst, &b, strategy,&ben_op); 
+	choose_algorithme(&lst, &b, strategy, &ben_op);
 	if (ben_op.bench_mode)
 		ft_print_bench(&ben_op, strategy);
 	ft_lstclear(&lst, 0);

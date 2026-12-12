@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:47:54 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/11/24 20:26:39 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:17:10 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 5000
+#  define BUFFER_SIZE 50
 # endif
 
 # include <stdlib.h>

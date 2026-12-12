@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:25:12 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/11 17:00:53 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:26:56 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static void	push_to_stack_a(t_stack **stack_a, t_stack **stack_b,
 			head = head->next;
 			pos++;
 		}
-		node_to_head(stack_b, pos, i, 2, ben_op);
+		node_to_head_b(stack_b, pos, i, ben_op);
 		ft_push_a(stack_a, stack_b, ben_op);
 		i--;
 	}
@@ -66,7 +66,7 @@ void	ft_medium(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 			pos = 0;
 			while (head && head->index >= r && (++pos))
 				head = head->next;
-			node_to_head(stack_a, pos, head->index, 1, ben_op);
+			node_to_head_a(stack_a, pos, head->index, ben_op);
 			ft_push_b(stack_a, stack_b, ben_op);
 			i++;
 		}

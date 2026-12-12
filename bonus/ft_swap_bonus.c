@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:36:19 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/12 00:22:35 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:53:44 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,9 @@ void	ft_swap_b(t_stack **stack_b)
 
 void	ft_swap_ab(t_stack **stack_a, t_stack **stack_b)
 {
+	if ((!stack_a || !*stack_a || !(*stack_a)->next) || (!stack_b || !*stack_b
+			|| !(*stack_b)->next))
+		return ;
 	ft_swap(stack_a);
 	ft_swap(stack_b);
 }

@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:57:21 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/11 17:00:35 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:17:53 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,8 @@ float	ft_disorder(t_stack *lst)
 	}
 	if (t_p == 0)
 		return (0);
-	return (disorder / t_p);
+	disorder = disorder / t_p;
+	return (disorder);
 }
 
 void	print_disorder(float disorder)

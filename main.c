@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/11 21:31:19 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:41:58 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,49 +37,7 @@ static int	get_strategy(char **argv)
 	strategy = check_flags(argv[1]);
 	if (strategy == 4)
 		strategy = check_flags(argv[2]);
-	if (strategy == 4)
-		return (0);
 	return (strategy);
-}
-static void	choose_algorithme(t_stack **a, t_stack **b, int strategey,
-		t_bench *ben_op)
-{
-	if (strategey == 1)
-		ft_simple(a, b, ben_op);
-	else if (strategey == 2)
-		ft_medium(a, b, ben_op);
-	else if (strategey == 3)
-		ft_complex(a, b, ben_op);
-	// else
-	//     ft_adaptive(a);
-}
-static void	ft_list(t_stack **lst, char ***str)
-{
-	int	i;
-	int	j;
-	int	check;
-
-	i = 0;
-	check = 0;
-	while (str[i])
-	{
-		j = 0;
-		while (str[i][j])
-		{
-			if (i == 0 && j == 0)
-				*lst = ft_lstnew(ft_atoi(str[0][0], &check));
-			else
-				ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
-			if (check == 1)
-			{
-				ft_lstclear(lst, 0);
-				free_all(str, i, 1);
-			}
-			j++;
-		}
-		i++;
-	}
-	free_all(str, i, 0);
 }
 
 static char	***get_arg(int argc, char **argv, int i)
@@ -95,42 +53,56 @@ static char	***get_arg(int argc, char **argv, int i)
 	{
 		str[j] = split(argv[i]);
 		if (str[j] == NULL)
-			free_all(str, j, 1);
+			free_all(str, 1);
 		i++;
 		j++;
 	}
 	str[j] = NULL;
 	return (str);
 }
+
+static void	ft_flags(t_stack **a, t_stack **b, t_bench *ben_op, char **argv)
+{
+	float	ad;
+	float	d;
+	int		strategy;
+
+	ad = -2;
+	if (ben_op->bench_mode)
+		d = (ft_disorder(*a));
+	strategy = get_strategy(argv);
+	if (strategy == -1 || strategy == 0)
+		ad = ft_adaptive(a, b, ben_op);
+	if (choose_algorithme(a, b, strategy, ben_op) && ben_op->bench_mode)
+	{
+		print_disorder(d);
+		ft_print_bench(ben_op, strategy, ad);
+	}
+}
+
 int	main(int argc, char **argv)
 {
 	int		i;
 	char	***str;
-	t_stack	*lst;
+	t_stack	*a;
 	t_bench	ben_op;
-	int		strategy;
 	t_stack	*b;
 
 	ben_op = (t_bench){0};
 	b = NULL;
-	if (argc <= 2)
+	if (argc <= 1)
 		return (0);
-	lst = NULL;
+	a = NULL;
 	i = app_flags(argv, &ben_op.bench_mode);
 	if (i >= argc)
 		return (0);
 	str = get_arg(argc, argv, i);
 	if (str == NULL)
 		return (1);
-	ft_list(&lst, str);
-	if (list_index(&lst))
-		ft_lstclear(&lst, 1);
-	if (ben_op.bench_mode)
-		print_disorder(ft_disorder(lst));
-	strategy = get_strategy(argv);
-	choose_algorithme(&lst, &b, strategy, &ben_op);
-	if (ben_op.bench_mode)
-		ft_print_bench(&ben_op, strategy);
-	ft_lstclear(&lst, 0);
+	ft_list(&a, str);
+	if (list_index(&a))
+		ft_lstclear(&a, 1);
+	ft_flags(&a, &b, &ben_op, argv);
+	ft_lstclear(&a, 0);
 	return (0);
 }

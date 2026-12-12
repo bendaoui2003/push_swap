@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/12 00:05:16 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:42:27 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,13 @@ static void	ft_list(t_stack **lst, char ***str)
 			if (check == 1)
 			{
 				ft_lstclear(lst, 0);
-				free_all(str, i, 1);
+				free_all(str, 1);
 			}
 			j++;
 		}
 		i++;
 	}
-	free_all(str, i, 0);
+	free_all(str, 0);
 }
 
 static char	***get_arg(int argc, char **argv, int i)
@@ -54,16 +54,37 @@ static char	***get_arg(int argc, char **argv, int i)
 	{
 		str[j] = split(argv[i]);
 		if (str[j] == NULL)
-			free_all(str, j, 1);
+			free_all(str, 1);
 		i++;
 		j++;
 	}
 	str[j] = NULL;
 	return (str);
 }
-int	main(int argc, char **argv)
+
+static int	ft_creat_line(t_stack **a, t_stack **b)
 {
 	char	*line;
+
+	line = get_next_line(0);
+	while (line != NULL)
+	{
+		if (ft_check_instruction(line, a, b) == 0)
+		{
+			write(2, "Error\n", 6);
+			ft_lstclear(a, 0);
+			ft_lstclear(b, 0);
+			free(line);
+			return (0);
+		}
+		free(line);
+		line = get_next_line(0);
+	}
+	return (1);
+}
+
+int	main(int argc, char **argv)
+{
 	char	***str;
 	t_stack	*a;
 	t_stack	*b;
@@ -78,19 +99,8 @@ int	main(int argc, char **argv)
 	ft_list(&a, str);
 	if (list_index(&a))
 		ft_lstclear(&a, 1);
-	line = get_next_line(0);
-	while (line != NULL)
-	{
-		if (ft_check_instruction(line, &a, &b) == 0)
-		{
-			write(2, "Error\n", 6);
-			ft_lstclear(&a, 0);
-			ft_lstclear(&b, 0);
-			return (1);
-		}
-		free(line);
-		line = get_next_line(0);
-	}
+	if (ft_creat_line(&a, &b) == 0)
+		return (1);
 	if (ft_sorted(a, b) == 1)
 		write(1, "OK\n", 3);
 	else

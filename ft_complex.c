@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:30:55 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/10 16:26:33 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:59:08 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ void	ft_complex(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 	size = ft_lst_size(*stack_a);
 	bits = ft_bit_index(*stack_a);
 	bit = 0;
+	if (lst_is_sorted(*stack_a))
+		return ;
 	while (bit < bits)
 	{
 		i = 0;

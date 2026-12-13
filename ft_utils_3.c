@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:03:14 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/12 18:54:11 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:50:47 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,13 @@ int	ft_lstadd_back(t_stack **lst, int value)
 	return (0);
 }
 
+static void	ft_first_node(t_stack **lst, char ***str, int *check)
+{
+	*lst = ft_lstnew(ft_atoi(str[0][0], check));
+	if (!*lst)
+		free_all(str, 1);
+}
+
 void	ft_list(t_stack **lst, char ***str)
 {
 	int	i;
@@ -60,8 +67,8 @@ void	ft_list(t_stack **lst, char ***str)
 			if (i == 0 && j == 0)
 				ft_first_node(lst, str, &check);
 			else
-				ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
-			if (check == 1 || ft_lstadd_back(lst, ft_atoi(str[i][j], &check)) == 1)
+				check = ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
+			if (check == 1)
 			{
 				ft_lstclear(lst, 0);
 				free_all(str, 1);
@@ -88,11 +95,4 @@ void	node_to_head_b(t_stack **stack_b, int pos, int i, t_bench *ben_op)
 		while ((*stack_b)->index != i && (*stack_b))
 			ft_reverse_rb(stack_b, ben_op);
 	}
-}
-
-static void	ft_first_node(t_stack **lst, char ***str, int *check)
-{
-	*lst = ft_lstnew(ft_atoi(str[0][0], check));
-		if (!*lst)
-			free_all(str, 1);
 }

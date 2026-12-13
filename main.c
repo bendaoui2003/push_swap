@@ -6,13 +6,13 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/12 18:41:58 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:42:16 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	app_flags(char **argv, int *bench_mode)
+static int	app_flags(int argc, char **argv, int *bench_mode)
 {
 	int	j;
 
@@ -20,6 +20,8 @@ static int	app_flags(char **argv, int *bench_mode)
 	if (j == 4)
 	{
 		*bench_mode = 1;
+		if (argc == 2)
+			return (2);
 		j = check_flags(argv[2]);
 		if (j >= 0 && j <= 3)
 			return (3);
@@ -93,7 +95,7 @@ int	main(int argc, char **argv)
 	if (argc <= 1)
 		return (0);
 	a = NULL;
-	i = app_flags(argv, &ben_op.bench_mode);
+	i = app_flags(argc, argv, &ben_op.bench_mode);
 	if (i >= argc)
 		return (0);
 	str = get_arg(argc, argv, i);

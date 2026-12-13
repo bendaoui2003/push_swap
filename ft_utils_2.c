@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:17:10 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/12 18:39:36 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:09:03 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,27 +81,27 @@ int	list_index(t_stack **lst)
 			tmp = tmp->next;
 		}
 		if (j >= 2)
-			return (-1);
+			return (1);
 		head->index = i;
 		head = head->next;
 	}
 	return (0);
 }
 
-void    free_all(char ***str, int e)
+void	free_all(char ***str, int e)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    while (str[i])
-    {
-        free_split(str[i]);
-        i++;
-    }
-    free (str);
-    if (e)
-    {
-        write (2, "Error\n", 6);
-        exit(1);
-    }
+	i = 0;
+	while (str[i])
+	{
+		free_split(str[i]);
+		i++;
+	}
+	free(str);
+	if (e)
+	{
+		write(2, "Error\n", 6);
+		exit(1);
+	}
 }

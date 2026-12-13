@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 06:21:18 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/12 18:41:03 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:03:01 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,5 +90,6 @@ void				ft_print_adaptive(int strategy);
 void				ft_list(t_stack **lst, char ***str);
 int					choose_algorithme(t_stack **a, t_stack **b, int strategey,
 						t_bench *ben_op);
+int					ft_adaptive_2(t_stack **a, t_stack **b, t_bench *ben_op);
 
 #endif

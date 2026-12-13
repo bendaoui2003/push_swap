@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:03:14 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/13 10:50:47 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:20:25 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,11 +32,6 @@ int	ft_lstadd_back(t_stack **lst, int value)
 	node = ft_lstnew(value);
 	if (!node)
 		return (1);
-	if (*lst == NULL)
-	{
-		*lst = node;
-		return (0);
-	}
 	tmp = *lst;
 	while (tmp->next)
 		tmp = tmp->next;
@@ -44,11 +39,18 @@ int	ft_lstadd_back(t_stack **lst, int value)
 	return (0);
 }
 
-static void	ft_first_node(t_stack **lst, char ***str, int *check)
+static void	ft_check_node(t_stack **lst, char ***str, int i, int j)
 {
-	*lst = ft_lstnew(ft_atoi(str[0][0], check));
-	if (!*lst)
+	int	l;
+	int	check;
+
+	check = 0;
+	l = ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
+	if (check == 1 || l == 1)
+	{
+		ft_lstclear(lst, 0);
 		free_all(str, 1);
+	}
 }
 
 void	ft_list(t_stack **lst, char ***str)
@@ -65,14 +67,13 @@ void	ft_list(t_stack **lst, char ***str)
 		while (str[i][j])
 		{
 			if (i == 0 && j == 0)
-				ft_first_node(lst, str, &check);
-			else
-				check = ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
-			if (check == 1)
 			{
-				ft_lstclear(lst, 0);
-				free_all(str, 1);
+				*lst = ft_lstnew(ft_atoi(str[0][0], &check));
+				if (check == 1 || !*lst)
+					free_all(str, 1);
 			}
+			else
+				ft_check_node(lst, str, i, j);
 			j++;
 		}
 		i++;

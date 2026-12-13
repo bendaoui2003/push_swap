@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/13 11:42:16 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:42:05 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,18 +17,26 @@ static int	app_flags(int argc, char **argv, int *bench_mode)
 	int	j;
 
 	j = check_flags(argv[1]);
+	if (argc == 2 && j >= 0 && j <= 4)
+		return (2);
 	if (j == 4)
 	{
 		*bench_mode = 1;
-		if (argc == 2)
-			return (2);
 		j = check_flags(argv[2]);
 		if (j >= 0 && j <= 3)
 			return (3);
 		return (2);
 	}
 	else if (j >= 0 && j <= 3)
+	{
+		j = check_flags(argv[2]);
+		if (j == 4)
+		{
+			*bench_mode = 1;
+			return (3);
+		}
 		return (2);
+	}
 	return (1);
 }
 
@@ -74,7 +82,12 @@ static void	ft_flags(t_stack **a, t_stack **b, t_bench *ben_op, char **argv)
 		d = (ft_disorder(*a));
 	strategy = get_strategy(argv);
 	if (strategy == -1 || strategy == 0)
-		ad = ft_adaptive(a, b, ben_op);
+	{
+		if (ft_lst_size(*a) <= 5)
+			ad = ft_adaptive_2(a, b, ben_op);
+		else
+			ad = ft_adaptive(a, b, ben_op);
+	}
 	if (choose_algorithme(a, b, strategy, ben_op) && ben_op->bench_mode)
 	{
 		print_disorder(d);

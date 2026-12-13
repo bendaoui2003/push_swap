@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:27:33 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/12 17:07:54 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:02:32 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,29 @@ int	ft_adaptive(t_stack **a, t_stack **b, t_bench *ben_op)
 	else if (disorder >= 0.5)
 	{
 		ft_complex(a, b, ben_op);
+		return (3);
+	}
+	return (0);
+}
+
+int	ft_adaptive_2(t_stack **a, t_stack **b, t_bench *ben_op)
+{
+	float	disorder;
+
+	disorder = ft_disorder(*a);
+	if (disorder < 0.2)
+	{
+		ft_simple(a, b, ben_op);
+		return (1);
+	}
+	else if (disorder >= 0.2 && disorder < 0.5)
+	{
+		ft_simple(a, b, ben_op);
+		return (2);
+	}
+	else if (disorder >= 0.5)
+	{
+		ft_simple(a, b, ben_op);
 		return (3);
 	}
 	return (0);

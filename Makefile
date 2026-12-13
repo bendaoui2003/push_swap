@@ -2,8 +2,7 @@ NAME = push_swap
 BONUS_NAME = checker
 
 CC = cc
-FLAGS = -Wall -Wextra -g
-gdb = -d
+FLAGS = -Wall -Wextra -Werror
 INCLUDES = -I. -Ibonus
 
 SRC = ft_utils_2.c ft_push.c ft_reverse_r.c ft_rotate.c \
@@ -24,7 +23,7 @@ BONUS_OBJ = $(BONUS_SRC:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	 $(CC)  $(FLAGS)  $(gdb) $(OBJ) -o $(NAME)
+	 $(CC) $(FLAGS)  $(OBJ) -o $(NAME)
 
 bonus: $(BONUS_NAME)
 

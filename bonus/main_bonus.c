@@ -6,11 +6,18 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/12 18:42:27 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:47:30 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
+
+static void	ft_first_node(t_stack **lst, char ***str, int *check)
+{
+	*lst = ft_lstnew(ft_atoi(str[0][0], check));
+	if (!*lst)
+		free_all(str, 1);
+}
 
 static void	ft_list(t_stack **lst, char ***str)
 {
@@ -26,9 +33,9 @@ static void	ft_list(t_stack **lst, char ***str)
 		while (str[i][j])
 		{
 			if (i == 0 && j == 0)
-				*lst = ft_lstnew(ft_atoi(str[0][0], &check));
+				ft_first_node(lst, str, &check);
 			else
-				ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
+				check = ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
 			if (check == 1)
 			{
 				ft_lstclear(lst, 0);

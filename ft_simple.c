@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:34:48 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/12 17:30:55 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:17:26 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,12 +45,12 @@ void	node_to_head_a(t_stack **lst, int pos, int i, t_bench *ben_op)
 	len = ft_lst_size(*lst);
 	if (pos <= len / 2)
 	{
-		while ((*lst)->index != i && (*lst))
+		while ((*lst) && (*lst)->index != i)
 			ft_rotate_a(lst, ben_op);
 	}
 	else
 	{
-		while ((*lst)->index != i && (*lst))
+		while ((*lst) && (*lst)->index != i)
 			ft_reverse_ra(lst, ben_op);
 	}
 }

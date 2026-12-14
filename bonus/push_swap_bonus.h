@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 06:21:18 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/12 18:42:34 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:54:23 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ int					list_index(t_stack **lst);
 void				free_split(char **str);
 void				ft_lstclear(t_stack **lst, int e);
 void				free_all(char ***str, int e);
-int					ft_lst_size(t_stack *lst);
 t_stack				*ft_lstnew(int value);
 int					ft_lstadd_back(t_stack **lst, int value);
 

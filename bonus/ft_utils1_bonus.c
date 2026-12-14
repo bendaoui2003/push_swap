@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:47:58 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/13 16:52:34 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:17:42 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,8 +122,8 @@ int	ft_atoi(char *str, int *check)
 	while (str[i])
 	{
 		res = (res * 10) + (str[i] - '0');
-		if (i == 11)
-			*check = 1;
+		if (res > 2147483648)
+			break ;
 		i++;
 	}
 	res = res * signe;

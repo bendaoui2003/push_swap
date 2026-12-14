@@ -6,20 +6,27 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/13 16:47:30 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:49:47 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-static void	ft_first_node(t_stack **lst, char ***str, int *check)
+static void	ft_check_node(t_stack **lst, char ***str, int i, int j)
 {
-	*lst = ft_lstnew(ft_atoi(str[0][0], check));
-	if (!*lst)
+	int	l;
+	int	check;
+
+	check = 0;
+	l = ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
+	if (check == 1 || l == 1)
+	{
+		ft_lstclear(lst, 0);
 		free_all(str, 1);
+	}
 }
 
-static void	ft_list(t_stack **lst, char ***str)
+void	ft_list(t_stack **lst, char ***str)
 {
 	int	i;
 	int	j;
@@ -33,14 +40,13 @@ static void	ft_list(t_stack **lst, char ***str)
 		while (str[i][j])
 		{
 			if (i == 0 && j == 0)
-				ft_first_node(lst, str, &check);
-			else
-				check = ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
-			if (check == 1)
 			{
-				ft_lstclear(lst, 0);
-				free_all(str, 1);
+				*lst = ft_lstnew(ft_atoi(str[0][0], &check));
+				if (check == 1 || !*lst)
+					free_all_2(str, lst, 1);
 			}
+			else
+				ft_check_node(lst, str, i, j);
 			j++;
 		}
 		i++;
@@ -82,6 +88,7 @@ static int	ft_creat_line(t_stack **a, t_stack **b)
 			ft_lstclear(a, 0);
 			ft_lstclear(b, 0);
 			free(line);
+			get_next_line(-1);
 			return (0);
 		}
 		free(line);

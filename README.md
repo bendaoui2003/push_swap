@@ -4,247 +4,185 @@
 
 ## Description
 
-**Push_swap** is a sorting project from the 42 curriculum. The goal is to sort a list of integers in ascending order using two stacks, called **Stack A** and **Stack B**, and a limited set of operations.
+**Push_swap** is a sorting project from the 42 curriculum. The goal is to sort a list of distinct integers in ascending order using two stacks, **a** and **b**, and a limited set of operations: `sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`.
 
-The challenge is not simply to sort the numbers, but to find an efficient algorithm that sorts them using the smallest possible number of operations.
+At the beginning, all integers are in stack **a** and stack **b** is empty. The program prints a sequence of operations that leaves stack **a** sorted (smallest on top) and stack **b** empty. The challenge is to do it with as few operations as possible.
 
-At the beginning, all integers are stored in Stack A, while Stack B is empty. The program must generate a sequence of valid operations that sorts Stack A in ascending order, leaving Stack B empty.
-
-The project also includes several sorting strategies, an adaptive mode, a benchmark system, and a bonus checker program.
+The project includes four strategies (simple, medium, complex and adaptive), a benchmark mode and a bonus checker.
 
 ## Instructions
 
 ### Compilation
 
-Clone the repository:
-
-```bash
-git clone <repository-url>
-cd push_swap
-```
-
-Compile the mandatory program:
-
 ```bash
 make
-```
-
-Compile the bonus checker:
-
-```bash
 make bonus
 ```
 
-Available Makefile commands:
-
 | Command | Description |
 |---|---|
-| `make` | Compile push_swap |
-| `make bonus` | Compile the checker |
+| `make` | Compile `push_swap` |
+| `make bonus` | Compile `checker` |
 | `make clean` | Remove object files |
 | `make fclean` | Remove object files and executables |
 | `make re` | Recompile the project |
 
 ### Execution
 
-Run the program with a list of integers:
+Integers can be given as separate arguments, as quoted strings, or both. The first integer is the top of stack **a**.
 
 ```bash
 ./push_swap 5 2 8 1 3
-```
-
-You can also provide the numbers as a quoted string:
-
-```bash
 ./push_swap "5 2 8 1 3"
+./push_swap "5 2" 8 "1 3"
 ```
 
-### Sorting strategies
+Invalid input (not an integer, out of the `int` range, duplicate) prints `Error` on standard error.
 
-The program supports four modes:
+### Strategy flags
+
+Flags are placed before the integers.
+
+| Flag | Strategy |
+|---|---|
+| `--simple` | Selection sort, O(n²) |
+| `--medium` | Chunk-based sort, O(n√n) |
+| `--complex` | LSD radix sort, O(n log n) |
+| `--adaptive` | Chosen from the disorder (default) |
 
 ```bash
-./push_swap --simple 5 2 8 1 3
 ./push_swap --medium 5 2 8 1 3
-./push_swap --complex 5 2 8 1 3
-./push_swap --adaptive 5 2 8 1 3
 ```
-
-- `--simple`: Uses the simple sorting algorithm.
-- `--medium`: Uses the medium sorting algorithm.
-- `--complex`: Uses the complex sorting algorithm.
-- `--adaptive`: Automatically selects a strategy according to the disorder percentage of the input.
-
-If no strategy is specified, the program uses the default adaptive mode.
 
 ### Benchmark mode
 
-To display information about the selected strategy and its performance:
+`--bench` prints the disorder, the strategy and its complexity class, the total number of operations and the count of each operation. This report goes to standard error, so the operations on standard output are not affected.
 
 ```bash
 ./push_swap --bench --simple 5 2 8 1 3
+./push_swap --bench 5 2 8 1 3 2> bench.txt
 ```
-
-The benchmark provides information about the selected algorithm, the disorder percentage, and the number of operations performed.
 
 ### Bonus checker
 
-The bonus program reads instructions from standard input and applies them to the two stacks.
-
-Example:
+The checker takes the same integers as arguments, reads operations from standard input (one per line, ended with `Ctrl+D` when typed by hand) and applies them.
 
 ```bash
-./push_swap 5 2 8 1 3 | ./checker
+./push_swap 5 2 8 1 3 | ./checker 5 2 8 1 3
 ```
 
-The checker verifies the final state:
-
-- `OK`: Stack A is sorted in ascending order and Stack B is empty.
-- `KO`: The stacks are not in the expected sorted state.
-- `Error`: Invalid input or an invalid instruction.
+- `OK`: stack **a** is sorted and stack **b** is empty.
+- `KO`: any other final state.
+- `Error` (on standard error): invalid argument or invalid instruction.
 
 ## Algorithms
 
-The project implements three sorting strategies with different time complexities. Each strategy offers a different balance between simplicity, performance, and the number of operations.
+All complexities below are measured in **number of Push_swap operations generated**, as required by the subject. `n` is the number of integers.
 
-### 1. Simple algorithm — O(n²)
+Before sorting, every value receives an **index**: its position in the sorted order (0 for the smallest, n - 1 for the largest). The algorithms work on these indexes, so negative and very large values need no special case.
 
-The simple algorithm is based on selection sort.
+### 1. Simple: selection sort, O(n²)
 
-It repeatedly searches for the smallest element in Stack A, moves it to Stack B, and continues until Stack A is empty. Then, the elements are pushed back to Stack A in the correct order.
+1. Find the smallest index remaining in **a**.
+2. Bring it to the top with `ra` or `rra`, whichever is shorter.
+3. If **a** is now sorted, stop searching.
+4. Otherwise push it to **b** with `pb` and repeat.
+5. Push everything back with `pa`.
 
-**How it works:**
+**Time:** each element needs at most n/2 rotations and two pushes, and there are n elements, so O(n²).
+**Space:** O(n), for the n nodes shared between the two stacks.
 
-1. Search for the smallest value in Stack A.
-2. Rotate Stack A until the smallest value reaches the top.
-3. Push that value to Stack B.
-4. Repeat until Stack A becomes empty.
-5. Push all elements back from Stack B to Stack A.
+**Why:** it is easy to understand and verify, it uses very few operations on tiny inputs, and it can stop early when the rest of **a** is already sorted.
 
-**Why this algorithm?**
+### 2. Medium: chunk-based sort, O(n√n)
 
-Selection sort is easy to understand and implement. It is suitable for small inputs, where simplicity is more important than optimizing the number of operations.
+The chunk size is s = ⌊√n⌋. Indexes are split into ranges `[0, s)`, `[s, 2s)`, and so on.
 
-Its time complexity is O(n²), because finding the minimum element requires traversing the remaining elements at each iteration.
+1. If **a** is already sorted, do nothing.
+2. For each range, move its s elements from **a** to **b**, each time taking the nearest one in the chosen rotation direction.
+3. Push the few remaining elements (fewer than s, the largest indexes) to **b**.
+4. Repeatedly bring the largest index of **b** to the top with `rb` or `rrb`, then `pa`.
 
-### 2. Medium algorithm — O(n√n)
+**Time:**
+- There are about √n chunks.
+- Collecting one chunk costs at most about one full turn of **a**, so O(n) rotations. The first phase is therefore O(n√n).
+- In the second phase, the largest remaining indexes are grouped together in **b**, so each one is found within O(√n) rotations. The second phase is also O(n√n).
 
-The medium algorithm uses a chunk-based sorting approach.
+**Total:** O(n√n). **Space:** O(n).
 
-Instead of searching for the smallest element in the entire stack every time, the input is divided into smaller groups called chunks.
+**Why:** grouping elements by range avoids travelling across the whole stack for every element.
 
-**How it works:**
+### 3. Complex: LSD radix sort, O(n log n)
 
-1. Assign an index to each element according to its sorted position.
-2. Divide the indexed elements into chunks.
-3. Push elements belonging to the current chunk from Stack A to Stack B.
-4. Use stack rotations to organize the elements efficiently.
-5. Retrieve the elements from Stack B in the correct order.
+The indexes are sorted bit by bit, starting from the least significant bit.
 
-**Why this algorithm?**
+1. For each element of **a**: if the current bit is `0`, `pb`; if it is `1`, `ra`.
+2. Push everything back with `pa`.
+3. Repeat for the next bit.
 
-Processing elements in chunks reduces unnecessary searches and rotations compared with the simple algorithm.
+**Time:** the number of passes is ⌈log₂ n⌉ and each pass costs at most 2n operations, so O(n log n).
+**Space:** O(n).
 
-It provides a better balance between implementation complexity and performance for medium-sized inputs.
+**Why:** the number of operations is predictable and grows slowly, whatever the initial order.
 
-The target complexity of this strategy is O(n√n).
+### 4. Adaptive
 
-### 3. Complex algorithm — O(n log n)
-
-The complex algorithm uses **Radix Sort**, specifically the Least Significant Digit (LSD) approach.
-
-Before sorting, values are converted into indexes representing their positions in the sorted order. This process is known as coordinate compression.
-
-Radix Sort then processes these indexes bit by bit, starting from the least significant bit.
-
-**How it works:**
-
-1. Assign a sorted index to every element.
-2. Start with the least significant bit (bit 0).
-3. Examine the current bit of each element:
-   - If the bit is `0`, push the element from Stack A to Stack B.
-   - If the bit is `1`, rotate Stack A.
-4. Push all elements back from Stack B to Stack A.
-5. Move to the next bit and repeat the process.
-6. Continue until all required bits have been processed.
-
-**Why this algorithm?**
-
-Radix Sort does not rely on comparing every pair of elements. Instead, it sorts values according to their binary representation.
-
-Coordinate compression allows the algorithm to work with indexes, making it suitable for negative numbers and large integer values.
-
-For `n` elements, the number of required bits is proportional to log(n). Each pass processes all elements, resulting in a time complexity of O(n log n).
-
-This makes Radix Sort a good choice for large inputs.
-
-### 4. Adaptive algorithm
-
-The adaptive mode uses the disorder percentage to decide which sorting strategy is more appropriate for the input.
-
-The disorder percentage measures how far the input is from being sorted.
-
-It is calculated by counting pairs of elements that are in the wrong relative order:
-
-**Disorder percentage:**
+The **disorder** is measured before any move. It is the share of pairs that are in the wrong order, from 0 (sorted) to 1 (reverse order):
 
 ```text
-disorder = number of inverted pairs
-total_pairs = n * (n - 1) / 2
-
-disorder_percentage = (disorder / total_pairs) * 100
+disorder = inverted_pairs / (n * (n - 1) / 2)
 ```
 
-The adaptive algorithm uses this percentage to choose a sorting strategy according to the input's initial order.
+`--bench` shows it as a percentage.
 
-This avoids using the same strategy for every input, regardless of its initial arrangement.
+| Disorder | Method | Time | Space |
+|---|---|---|---|
+| < 0.2 | Selection sort | O(n²) | O(n) |
+| ≥ 0.2 and < 0.5 | Chunk-based sort | O(n√n) | O(n) |
+| ≥ 0.5 | Radix sort | O(n log n) | O(n) |
+
+**Thresholds:** they follow the regimes defined by the subject.
+
+- **Low disorder:** most elements are already in relative order, and selection sort can stop as soon as the rest of **a** is sorted.
+- **Medium disorder:** chunks limit the distance travelled for each element.
+- **High disorder:** little of the initial order can be reused, so radix sort is chosen for its predictable O(n log n) cost.
+
+**Small inputs:** for 5 integers or fewer, selection sort is used in all three cases because it needs very few operations at this size. The number of operations is then bounded by a constant. The benchmark still reports the class of the disorder regime.
 
 ## Project Structure
 
-The project is organized into source files covering:
+- Stack creation and stack operations.
+- Input parsing and validation.
+- Sorting strategies and adaptive selection.
+- Disorder calculation and benchmark output.
+- Bonus checker (`*_bonus.c`, `*_bonus.h`), with its own Get Next Line.
 
-- Stack creation and management.
+## Contributions
+
+This project was developed by **mbendaou** and **imoufid**.
+
+### imoufid
+
 - Stack operations.
 - Input parsing and validation.
-- Sorting algorithms.
-- Disorder calculation.
-- Benchmark information.
-- Main program and algorithm selection.
-- Bonus checker and instruction handling.
-- Get Next Line implementation for reading instructions.
-
-## Collaboration and Contributions
-
-This project was developed collaboratively by **mbendaou** and **imoufid**.
-
-### Imoufid
-
-- Implemented the stack operations.
-- Developed the input parsing and validation.
-- Developed the simple sorting algorithm.
-- Developed the medium sorting algorithm.
+- Simple sorting algorithm.
+- Medium sorting algorithm.
 
 ### mbendaou
 
-- Developed the complex sorting algorithm using Radix Sort.
-- Implemented the benchmark system.
-- Developed the bonus checker.
-- Developed additional utilities and supporting functions.
+- Complex sorting algorithm (radix sort).
+- Benchmark system.
+- Bonus checker.
+- Additional utilities and supporting functions.
 
 ### Shared work
 
-Some parts of the project were developed together, especially the header file, the Makefile, and certain utility functions.
-
-We worked step by step on the same computer, discussing the implementation and understanding the logic behind each part.
-
-At the end of the project, we reviewed the complete code together, went through the different functions, identified problems, and fixed bugs and errors.
+The header file, the Makefile and some utility functions were written together. We worked step by step on the same computer, then reviewed the whole code together and fixed the problems we found.
 
 ## Resources
 
-The following resources were useful for understanding the concepts and developing the project:
-
-- [Radix Sort — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/radix-sort/)
-- [Selection Sort — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/selection-sort/)
+- [Radix Sort (GeeksforGeeks)](https://www.geeksforgeeks.org/dsa/radix-sort/)
+- [Selection Sort (GeeksforGeeks)](https://www.geeksforgeeks.org/dsa/selection-sort/)
 
 ### Use of Artificial Intelligence (AI)
 

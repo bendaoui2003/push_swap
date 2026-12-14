@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:11:05 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/13 18:50:50 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:49:08 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,7 +128,10 @@ char	*get_next_line(int fd)
 	int				n;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
+	{
+		ft_clear(&stash);
 		return (NULL);
+	}
 	n = fill_stash(fd, &stash);
 	if (n < 0)
 	{

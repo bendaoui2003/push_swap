@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:03:14 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/13 17:20:25 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/14 10:05:59 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	ft_list(t_stack **lst, char ***str)
 			{
 				*lst = ft_lstnew(ft_atoi(str[0][0], &check));
 				if (check == 1 || !*lst)
-					free_all(str, 1);
+					free_all_2(str, lst, 1);
 			}
 			else
 				ft_check_node(lst, str, i, j);

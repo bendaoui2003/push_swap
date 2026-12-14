@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:17:10 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/13 16:51:32 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/14 10:23:56 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,5 +73,22 @@ void	free_all(char ***str, int e)
 	{
 		write(2, "Error\n", 6);
 		exit(1);
+	}
+}
+
+void	free_all_2(char ***str, t_stack **lst, int e)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		free_split(str[i]);
+		i++;
+	}
+	free(str);
+	if (e)
+	{
+		ft_lstclear(lst, 1);
 	}
 }

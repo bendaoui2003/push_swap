@@ -6,7 +6,7 @@
 /*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:25:12 by mbendaou          #+#    #+#             */
-/*   Updated: 2026/12/12 17:26:56 by mbendaou         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:35:48 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,12 @@ void	ft_medium(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 
 	len = ft_lst_size(*stack_a);
 	r = ft_root(len);
+	if (lst_is_sorted(*stack_a))
+		return ;
 	while (r <= len)
 	{
 		i = 0;
-		while (i < ft_root(len))
+		while (i++ < ft_root(len))
 		{
 			head = *stack_a;
 			pos = 0;
@@ -68,7 +70,6 @@ void	ft_medium(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 				head = head->next;
 			node_to_head_a(stack_a, pos, head->index, ben_op);
 			ft_push_b(stack_a, stack_b, ben_op);
-			i++;
 		}
 		r = r + ft_root(len);
 	}
